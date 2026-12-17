@@ -1,0 +1,13 @@
+/*
+   Safari on Mac, with Dark Reader's PDF inversion enabled.
+   Ask WebKit for a light canvas before Dark Reader inverts the PDF.
+   Safari may still choose the native canvas color from macOS.
+   To undo, restore your previous Safari style sheet.
+*/
+@media screen {
+    html:has(> body > embed[type="application/pdf" i]:first-of-type),
+    body:has(> embed[type="application/pdf" i]:first-of-type),
+    body > embed[type="application/pdf" i]:first-of-type {
+        color-scheme: only light !important;
+    }
+}
